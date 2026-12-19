@@ -8,8 +8,13 @@ on:
   pull_request:
     branches: [ main, develop ]
 
+permissions:
+  contents: read
+
 jobs:
   test-windows:
+    permissions:
+      contents: write  # to create the release on tag builds
     name: Build on Windows with WinFsp
     runs-on: windows-latest
     
